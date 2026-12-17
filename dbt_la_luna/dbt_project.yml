@@ -1,0 +1,29 @@
+name: la_luna
+version: "0.1.0"
+config-version: 2
+profile: la_luna
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+
+# Bronze no tiene modelos: lo cargan los scripts de ingesta (hito H3) y dbt lo declara como source.
+# Silver vive en privado.duckdb (cifrado); Gold en gold.duckdb, sin identificadores.
+models:
+  la_luna:
+    +persist_docs: {relation: true, columns: true}
+    silver:
+      +database: privado
+      +schema: silver
+      +materialized: table
+    gold:
+      +schema: gold
+      +materialized: table
+
+snapshots:
+  la_luna:
+    +target_database: privado
+    +target_schema: silver

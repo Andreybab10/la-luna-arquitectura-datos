@@ -1,0 +1,13 @@
+# Sin secretos: la clave del archivo privado sale de la variable de entorno DUCKDB_CLAVE (.env).
+la_luna:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: /almacen/gold.duckdb
+      threads: 4
+      attach:
+        - path: /almacen/privado.duckdb
+          alias: privado
+          options:
+            encryption_key: "{{ env_var('DUCKDB_CLAVE') }}"
