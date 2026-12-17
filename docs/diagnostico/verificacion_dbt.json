@@ -1,0 +1,15 @@
+{
+  "macro_seudonimizar": {
+    "mismo_codigo_con_y_sin_puntos": true,
+    "codigos_distintos_para_documentos_distintos": true,
+    "longitud_del_codigo": 64
+  },
+  "archivos_duckdb": {
+    "privado_existe": true,
+    "privado_abre_sin_clave": false,
+    "privado_abre_con_clave": true,
+    "gold_existe": true,
+    "gold_abre_sin_clave": true
+  },
+  "cumple": true
+}

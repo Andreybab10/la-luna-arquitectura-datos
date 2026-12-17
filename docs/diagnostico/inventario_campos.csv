@@ -1,0 +1,114 @@
+fuente,objeto,version,campo,descripcion,tipo,obligatorio,clasificacion,tratamiento_silver,llega_a_gold,registros,vacios,porcentaje_vacios,valores_distintos,forma_principal,porcentaje_forma_principal
+postgres,programas,,programa_id,Identificador del programa,entero,si,interno,Se conserva,Sí,5,0,0.0,5,,
+postgres,programas,,codigo,Código corto del programa,texto,si,interno,Base de la homologación de programas,Sí,5,0,0.0,5,AAA99,100.0
+postgres,programas,,nombre,Nombre del programa,texto,si,interno,Se conserva,Sí,5,0,0.0,5,AAAAA A AAAAAAAAA AAAAAAAAAAA,20.0
+postgres,programas,,linea,Línea de acción de la Fundación,texto,no,interno,Se conserva,Sí,5,0,0.0,4,AAAAA,40.0
+postgres,programas,,edad_minima,Edad mínima para inscribirse,entero,no,interno,Se conserva,No,5,0,0.0,4,,
+postgres,programas,,edad_maxima,Edad máxima para inscribirse,entero,no,interno,Se conserva,No,5,0,0.0,3,,
+postgres,promotores,,promotor_id,Identificador del promotor,entero,si,interno,Se conserva,No,12,0,0.0,12,,
+postgres,promotores,,codigo,Código del promotor que aparece en los formularios,texto,si,interno,Se conserva,Sí,12,0,0.0,12,A99,100.0
+postgres,promotores,,nombres,Nombres del promotor,texto,si,pii,Se usa solo para contacto interno,No,12,0,0.0,11,,
+postgres,promotores,,apellidos,Apellidos del promotor,texto,si,pii,Se usa solo para contacto interno,No,12,0,0.0,12,,
+postgres,promotores,,sede,Sede a la que pertenece el promotor,texto,si,interno,Se conserva,Sí,12,0,0.0,2,AAA,50.0
+postgres,promotores,,fecha_ingreso,Fecha de ingreso del promotor,fecha,no,interno,Se conserva,No,12,0,0.0,12,,
+postgres,hogares,,hogar_id,Identificador del hogar,entero,si,interno,Se reemplaza por una clave sustituta,No,366,0,0.0,366,,
+postgres,hogares,,direccion,Dirección de la vivienda,texto,si,pii,Se separan municipio y barrio,No,366,8,2.19,356,,
+postgres,hogares,,barrio,Barrio o vereda,texto,si,interno,Se homologa con la lista de barrios,Sí,366,7,1.91,20,AAAAAA,14.5
+postgres,hogares,,municipio_codigo,Código DIVIPOLA del municipio,texto,si,interno,Se valida contra DIVIPOLA,Sí,366,0,0.0,2,99999,100.0
+postgres,hogares,,zona,Zona urbana o rural,texto,no,interno,Se conserva,Sí,366,0,0.0,2,AAAAAA,89.3
+postgres,hogares,,estrato,Estrato socioeconómico,entero,no,interno,Se valida el rango 1 a 6,Sí,366,0,0.0,3,,
+postgres,hogares,,tipo_vivienda,Tipo de vivienda,texto,no,interno,Se homologa,Sí,366,0,0.0,4,AAAA,51.6
+postgres,hogares,,sede,Sede que atiende el hogar,texto,si,interno,Se conserva,Sí,366,0,0.0,2,AAA,56.8
+postgres,hogares,,promotor_id,Promotor asignado al hogar,entero,no,interno,Se conserva,No,366,0,0.0,12,,
+postgres,hogares,,fecha_registro,Fecha de registro del hogar,fecha,si,interno,Se conserva,No,366,0,0.0,276,,
+postgres,beneficiarios,,beneficiario_id,Identificador en el sistema de inscripción,entero,si,interno,Se reemplaza por una clave sustituta,No,1230,0,0.0,1230,,
+postgres,beneficiarios,,hogar_id,Hogar al que pertenece,entero,si,interno,Se reemplaza por una clave sustituta,No,1230,0,0.0,366,,
+postgres,beneficiarios,,tipo_documento,"Tipo de documento (RC, TI, CC, CE, PPT)",texto,si,interno,Se valida el dominio,No,1230,0,0.0,5,AA,93.4
+postgres,beneficiarios,,documento,Número de documento,texto,si,pii,Se normaliza y se seudonimiza con SHA-256 y sal,Solo el código seudónimo,1230,24,1.95,1196,9999999999,52.1
+postgres,beneficiarios,,nombres,Nombres,texto,si,pii,Se normaliza para el cruce entre fuentes,No,1230,0,0.0,885,,
+postgres,beneficiarios,,apellidos,Apellidos,texto,si,pii,Se normaliza para el cruce entre fuentes,No,1230,0,0.0,1153,,
+postgres,beneficiarios,,fecha_nacimiento,Fecha de nacimiento,fecha,si,pii,Se calcula la edad,Solo el rango de edad,1230,16,1.3,1164,,
+postgres,beneficiarios,,sexo,Sexo registrado (F o M),texto,si,interno,Se valida el dominio,Sí,1230,0,0.0,2,A,100.0
+postgres,beneficiarios,,telefono,Teléfono de contacto,texto,si,pii,Se conserva para contacto en el archivo cifrado,No,1230,10,0.81,735,9999999999,100.0
+postgres,beneficiarios,,es_menor_de_edad,Marca de menor de edad,lógico,si,sensible,Se recalcula con la fecha de nacimiento,Solo agregado,1230,0,0.0,2,,
+postgres,beneficiarios,,representante_id,Adulto del hogar que autoriza por el menor,entero,no,interno,Se conserva en el archivo cifrado,No,1230,754,61.3,253,,
+postgres,beneficiarios,,autoriza_tratamiento,Autorización de tratamiento de datos (Ley 1581 art. 9),lógico,si,interno,Sin autorización el registro no pasa a Silver,No,1230,8,0.65,2,,
+postgres,beneficiarios,,autoriza_datos_sensibles,Autorización explícita para datos de salud (Ley 1581 art. 6),lógico,si,interno,Sin autorización sus tamizajes no pasan a Silver,No,1230,0,0.0,1,,
+postgres,beneficiarios,,fecha_autorizacion,Fecha de la autorización,fecha,si,interno,Se conserva como prueba de la autorización,No,1230,0,0.0,422,,
+postgres,beneficiarios,,medio_autorizacion,Medio por el que se otorgó la autorización,texto,no,interno,Se conserva como prueba de la autorización,No,1230,0,0.0,2,AAAAAAAAAA AAAAAA,60.0
+postgres,beneficiarios,,fecha_registro,Fecha de registro de la persona,fecha,si,interno,Se conserva,No,1230,0,0.0,422,,
+postgres,inscripciones,,inscripcion_id,Identificador de la inscripción,entero,si,interno,Se conserva,No,1556,0,0.0,1556,,
+postgres,inscripciones,,beneficiario_id,Persona inscrita,entero,si,interno,Se reemplaza por una clave sustituta,No,1556,0,0.0,1209,,
+postgres,inscripciones,,programa_id,Programa,entero,si,interno,Se conserva,Sí,1556,0,0.0,5,,
+postgres,inscripciones,,fecha_inscripcion,Fecha de inscripción,fecha,si,interno,Se conserva,Sí,1556,0,0.0,531,,
+postgres,inscripciones,,estado,"Estado (activa, finalizada, retirada)",texto,si,interno,Se valida el dominio,Sí,1556,0,0.0,3,AAAAAA,87.0
+postgres,inscripciones,,fecha_retiro,Fecha de retiro o finalización,fecha,no,interno,Se conserva,Sí,1556,1354,87.02,141,,
+mongo,visitas_domiciliarias,1,_id,Identificador del formulario,texto,no,interno,Se conserva para trazabilidad,No,2451,0,0.0,2451,,
+mongo,visitas_domiciliarias,1,formulario,Tipo de formulario,texto,no,interno,Se conserva,No,2451,0,0.0,1,AAAAAAAAAAAAAAAAAAA,100.0
+mongo,visitas_domiciliarias,1,version,Versión del formulario,entero,no,interno,Se usa para leer cada versión,No,2451,0,0.0,1,,
+mongo,visitas_domiciliarias,1,documento,Documento de la persona visitada,texto,si,pii,Se normaliza y se seudonimiza,Solo el código seudónimo,2451,36,1.47,1067,9999999999,50.5
+mongo,visitas_domiciliarias,1,nombre_beneficiario,Nombre completo de la persona visitada,texto,si,pii,Se usa solo para el cruce aproximado,No,2451,0,0.0,1026,,
+mongo,visitas_domiciliarias,1,promotor,Código del promotor,texto,si,interno,Se valida contra promotores,Sí,2451,30,1.22,13,A99,100.0
+mongo,visitas_domiciliarias,1,programa,Nombre del programa,texto,no,interno,Se homologa con el código del programa,Sí,2451,0,0.0,4,AAAAA A AAAAAAAAA AAAAAAAAAAA,53.5
+mongo,visitas_domiciliarias,1,fecha,Fecha de la visita (dd/mm/aaaa),texto,si,interno,Se convierte a fecha,Sí,2451,34,1.39,256,99/99/9999,90.3
+mongo,visitas_domiciliarias,1,barrio,Barrio donde se hizo la visita,texto,no,interno,Se compara con el barrio del hogar,Sí,2451,0,0.0,20,AAAAAAAAA,14.0
+mongo,visitas_domiciliarias,1,telefono,Teléfono anotado en la visita,texto,no,pii,Se compara con el de inscripción,No,2451,0,0.0,585,9999999999,100.0
+mongo,visitas_domiciliarias,1,duracion_min,Duración en minutos,entero,no,interno,Se valida el rango,Sí,2451,0,0.0,99,,
+mongo,visitas_domiciliarias,1,motivo,"Motivo (ingreso, seguimiento, tamizaje, cierre)",texto,no,interno,Se homologa con la versión 2,Sí,2451,0,0.0,4,AAAAAAAAAAA,76.7
+mongo,visitas_domiciliarias,1,observaciones,Texto libre del promotor,texto,no,sensible,Se revisa que no tenga documentos ni teléfonos,No,2451,227,9.26,61,,
+mongo,visitas_domiciliarias,1,autoriza_tratamiento,Autorización de tratamiento de datos,lógico,si,interno,Sin autorización no pasa a Silver,No,2451,28,1.14,2,,
+mongo,visitas_domiciliarias,2,_id,Identificador del formulario,texto,no,interno,Se conserva para trazabilidad,No,2672,0,0.0,2672,,
+mongo,visitas_domiciliarias,2,formulario,Tipo de formulario,texto,no,interno,Se conserva,No,2672,0,0.0,1,AAAAAAAAAAAAAAAAAAA,100.0
+mongo,visitas_domiciliarias,2,version,Versión del formulario,entero,no,interno,Se usa para leer cada versión,No,2672,0,0.0,1,,
+mongo,visitas_domiciliarias,2,beneficiario.documento,Documento de la persona visitada,texto,si,pii,Se normaliza y se seudonimiza,Solo el código seudónimo,2672,26,0.97,1289,9999999999,51.8
+mongo,visitas_domiciliarias,2,beneficiario.nombre_completo,Nombre completo de la persona visitada,texto,si,pii,Se usa solo para el cruce aproximado,No,2672,0,0.0,1281,,
+mongo,visitas_domiciliarias,2,promotor_codigo,Código del promotor,texto,si,interno,Se valida contra promotores,Sí,2672,38,1.42,13,A99,100.0
+mongo,visitas_domiciliarias,2,programa_codigo,Código del programa,texto,no,interno,Se valida contra programas,Sí,2672,0,0.0,4,AAA99,100.0
+mongo,visitas_domiciliarias,2,fecha_visita,Fecha de la visita (aaaa-mm-dd),texto,si,interno,Se convierte a fecha,Sí,2672,40,1.5,236,9999-99-99,89.5
+mongo,visitas_domiciliarias,2,ubicacion.barrio,Barrio donde se hizo la visita,texto,no,interno,Se compara con el barrio del hogar,Sí,2672,0,0.0,20,AAAAAA,15.5
+mongo,visitas_domiciliarias,2,ubicacion.municipio,Código DIVIPOLA del municipio,texto,no,interno,Se valida contra DIVIPOLA,Sí,2672,0,0.0,2,99999,100.0
+mongo,visitas_domiciliarias,2,contacto.telefono,Teléfono anotado en la visita,texto,no,pii,Se compara con el de inscripción,No,2672,0,0.0,723,9999999999,100.0
+mongo,visitas_domiciliarias,2,duracion_minutos,Duración en minutos,entero,no,interno,Se valida el rango,Sí,2672,0,0.0,113,,
+mongo,visitas_domiciliarias,2,tipo_visita,"Motivo (INGRESO, SEGUIMIENTO, TAMIZAJE, EGRESO)",texto,no,interno,Se homologa con la versión 1,Sí,2672,0,0.0,4,AAAAAAAAAAA,72.2
+mongo,visitas_domiciliarias,2,observaciones,Texto libre del promotor,texto,no,sensible,Se revisa que no tenga documentos ni teléfonos,No,2672,250,9.36,46,,
+mongo,visitas_domiciliarias,2,consentimiento.tratamiento_datos,Autorización de tratamiento de datos,lógico,si,interno,Sin autorización no pasa a Silver,No,2672,24,0.9,2,,
+mongo,visitas_domiciliarias,2,enviado_en,Momento de envío desde el celular,texto,no,interno,Se convierte a marca de tiempo,No,2672,0,0.0,2589,9999-99-99A99:99:99-99:99,100.0
+mongo,tamizajes_salud,1,_id,Identificador del formulario,texto,no,interno,Se conserva para trazabilidad,No,379,0,0.0,379,,
+mongo,tamizajes_salud,1,formulario,Tipo de formulario,texto,no,interno,Se conserva,No,379,0,0.0,1,AAAAAAAAAAAAAA,100.0
+mongo,tamizajes_salud,1,version,Versión del formulario,entero,no,interno,Se usa para leer cada versión,No,379,0,0.0,1,,
+mongo,tamizajes_salud,1,documento,Documento de la persona tamizada,texto,si,pii,Se normaliza y se seudonimiza,Solo el código seudónimo,379,5,1.32,308,99999999,59.1
+mongo,tamizajes_salud,1,nombre,Nombre completo de la persona tamizada,texto,si,pii,Se usa solo para el cruce aproximado,No,379,0,0.0,308,,
+mongo,tamizajes_salud,1,promotor,Código del promotor,texto,si,interno,Se valida contra promotores,Sí,379,6,1.58,13,A99,100.0
+mongo,tamizajes_salud,1,fecha,Fecha del tamizaje (dd/mm/aaaa),texto,si,interno,Se convierte a fecha,Sí,379,5,1.32,136,99/99/9999,91.4
+mongo,tamizajes_salud,1,peso_kg,Peso en kilogramos,decimal,no,sensible,Se valida el rango,Solo agregado,379,0,0.0,259,,
+mongo,tamizajes_salud,1,talla_cm,Talla en centímetros,decimal,no,sensible,Se valida el rango y la unidad,Solo agregado,379,0,0.0,50,,
+mongo,tamizajes_salud,1,imc,Índice de masa corporal,decimal,no,sensible,Se recalcula con peso y talla,Solo agregado,379,0,0.0,149,,
+mongo,tamizajes_salud,1,tension_arterial,Tensión arterial como texto sistólica/diastólica,texto,no,sensible,Se separa en dos números,Solo agregado,379,0,0.0,342,999/99,91.8
+mongo,tamizajes_salud,1,resultado,"Resultado (normal, alerta, remision)",texto,no,sensible,Se homologa con la versión 2,Solo agregado,379,0,0.0,3,AAAAAA,98.7
+mongo,tamizajes_salud,1,autoriza_datos_sensibles,Autorización explícita para datos de salud,lógico,si,interno,Sin autorización no pasa a Silver,No,379,5,1.32,2,,
+mongo,tamizajes_salud,2,_id,Identificador del formulario,texto,no,interno,Se conserva para trazabilidad,No,607,0,0.0,607,,
+mongo,tamizajes_salud,2,formulario,Tipo de formulario,texto,no,interno,Se conserva,No,607,0,0.0,1,AAAAAAAAAAAAAA,100.0
+mongo,tamizajes_salud,2,version,Versión del formulario,entero,no,interno,Se usa para leer cada versión,No,607,0,0.0,1,,
+mongo,tamizajes_salud,2,beneficiario.documento,Documento de la persona tamizada,texto,si,pii,Se normaliza y se seudonimiza,Solo el código seudónimo,607,7,1.15,460,99999999,55.8
+mongo,tamizajes_salud,2,beneficiario.nombre_completo,Nombre completo de la persona tamizada,texto,si,pii,Se usa solo para el cruce aproximado,No,607,0,0.0,454,,
+mongo,tamizajes_salud,2,promotor_codigo,Código del promotor,texto,si,interno,Se valida contra promotores,Sí,607,7,1.15,13,A99,100.0
+mongo,tamizajes_salud,2,fecha_tamizaje,Fecha del tamizaje (aaaa-mm-dd),texto,si,interno,Se convierte a fecha,Sí,607,11,1.81,152,9999-99-99,88.8
+mongo,tamizajes_salud,2,mediciones.peso_kg,Peso en kilogramos,decimal,no,sensible,Se valida el rango,Solo agregado,607,0,0.0,367,,
+mongo,tamizajes_salud,2,mediciones.talla_cm,Talla en centímetros,decimal,no,sensible,Se valida el rango y la unidad,Solo agregado,607,0,0.0,55,,
+mongo,tamizajes_salud,2,mediciones.imc,Índice de masa corporal,decimal,no,sensible,Se recalcula con peso y talla,Solo agregado,607,0,0.0,174,,
+mongo,tamizajes_salud,2,mediciones.presion_sistolica,Presión sistólica,entero,no,sensible,Se valida el rango,Solo agregado,607,0,0.0,70,,
+mongo,tamizajes_salud,2,mediciones.presion_diastolica,Presión diastólica,entero,no,sensible,Se valida el rango,Solo agregado,607,0,0.0,49,,
+mongo,tamizajes_salud,2,clasificacion,"Resultado (sin_riesgo, riesgo, remitido)",texto,no,sensible,Se homologa con la versión 1,Solo agregado,607,0,0.0,3,AAAAAA,59.8
+mongo,tamizajes_salud,2,consentimiento.datos_sensibles,Autorización explícita para datos de salud,lógico,si,interno,Sin autorización no pasa a Silver,No,607,5,0.82,2,,
+mongo,tamizajes_salud,2,enviado_en,Momento de envío desde el celular,texto,no,interno,Se convierte a marca de tiempo,No,607,0,0.0,600,9999-99-99A99:99:99-99:99,100.0
+csv,asistencia_norte.csv,,fecha,Fecha de la sesión (aaaa-mm-dd),texto,si,interno,Se convierte a fecha,Sí,2216,32,1.44,202,9999-99-99,87.9
+csv,asistencia_norte.csv,,sede,Sede que realizó el taller,texto,no,interno,Se conserva,Sí,2216,0,0.0,1,AAAAA,100.0
+csv,asistencia_norte.csv,,codigo_taller,Código del taller,texto,si,interno,Se homologa con el programa,Sí,2216,36,1.62,6,A99,100.0
+csv,asistencia_norte.csv,,documento,Documento del asistente,texto,si,pii,Se normaliza y se seudonimiza,Solo el código seudónimo,2216,44,1.99,592,99999999,45.0
+csv,asistencia_norte.csv,,nombre_asistente,Nombre completo del asistente,texto,si,pii,Se usa solo para el cruce aproximado,No,2216,0,0.0,602,,
+csv,asistencia_norte.csv,,autoriza_datos,Autorización de tratamiento (SI o NO),texto,si,interno,Sin autorización no pasa a Silver,No,2216,24,1.08,3,AA,100.0
+csv,asistencia_sur.csv,,Fecha,Fecha de la sesión (dd/mm/aaaa),texto,si,interno,Se convierte a fecha,Sí,2652,39,1.47,217,99/99/9999,87.5
+csv,asistencia_sur.csv,,Taller,Nombre del taller,texto,si,interno,Se homologa con el código del taller,Sí,2652,48,1.81,6,AAAAAAA AA AAAA AAAAAAAAA,46.3
+csv,asistencia_sur.csv,,Cedula,Documento del asistente,texto,si,pii,Se normaliza y se seudonimiza,Solo el código seudónimo,2652,46,1.73,743,99999999,45.2
+csv,asistencia_sur.csv,,Nombre y apellidos,Nombre completo del asistente,texto,si,pii,Se usa solo para el cruce aproximado,No,2652,0,0.0,760,,
+csv,asistencia_sur.csv,,Autoriza tratamiento,Autorización de tratamiento (S o N),texto,si,interno,Sin autorización no pasa a Silver,No,2652,30,1.13,3,A,100.0

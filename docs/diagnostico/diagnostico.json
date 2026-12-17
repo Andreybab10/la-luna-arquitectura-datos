@@ -1,0 +1,35 @@
+{
+  "conjunto": "s20261130-n1200-c20261130",
+  "fecha_corte": "2026-11-30",
+  "versiones": {
+    "python": "3.12.16",
+    "duckdb": "2.0.0"
+  },
+  "criterios_h2": {
+    "fichas_tecnicas": true,
+    "informe_de_perfilado": true,
+    "campos_observados_sin_clasificar": [],
+    "campos_clasificados_por_nivel": {
+      "interno": 77,
+      "pii": 22,
+      "sensible": 14
+    }
+  },
+  "huellas_sha256": {
+    "correspondencia.csv": "31753eba3fd70687bc1fa9c601d9769930ba4279fbcfd0c45d808624907ca92c",
+    "deteccion_errores.csv": "47e2cbc205612a4ce56cbef53e9bb0d88ea90766b64c238ad407ab18369f1962",
+    "fichas_tecnicas.md": "27b352ebc2c9ecaa34e379839442036e52834b687d47561f6b8083fd9d2c3293",
+    "formatos_fecha.csv": "512dedeb4c7502bb9f37ba62fa62155b361a74f7ee605a78eaf0b2da6cc3dc92",
+    "generacion.json": "cfd7b14c4eab904d57a62c406bcf6e997d81c86f8c0af9c9580096eeb1ee3cc5",
+    "graficos/deteccion_errores.png": "6f2f83258318134046b275df3316a27c67bfcf507c9acc3194b300202c704fd5",
+    "graficos/formatos_fecha.png": "da754644656b648edc72d6dbe10d31c21596c6a30d11e038c0fcaf268b5b02c9",
+    "graficos/linea_base.png": "29e9d2773b2d40b58b87e235eefd4c43530f19778d6c02d231343d5410b328cd",
+    "indicadores_negocio.json": "cb2d9dbb526e809b7c7aafd90b497866d54e67a4b8232b358a09d842e32d9d79",
+    "inventario_campos.csv": "cd1dfbba7031cfa6c4b2a913a4b0d03b4b0d26bd3606cc466c2e914e7a801999",
+    "lectura_csv.json": "29d02265997ff0e6c69453338bf62ca5c86030964022246dca59c43c52fdaab3",
+    "linea_base.csv": "730e18f0ba2e92db9c2035fc523ffdb9b3edcd865b190ed9e1b9aa09f224d711",
+    "privacidad.json": "f1203168f99382ca42ac423f00663ce7ba1c279e8efd05bf04feeec5da232e2e",
+    "validez_por_campo.csv": "4c0b2d375f3903b0bca27301860a36a8576f05f699dcc4f96243e634ab0421ff",
+    "verificacion_dbt.json": "de3ba01b7134a4103f08ede6c2be1090e39eda7cb1bfa76fa75acc915060785d"
+  }
+}
