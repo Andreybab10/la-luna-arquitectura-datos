@@ -1,0 +1,34 @@
+# Claves y configuración local
+.env
+.env.*
+!.env.example
+
+# Datos generados: se reconstruyen con la semilla, no se versionan
+almacen/
+exportes/
+salidas/
+fuentes/csv/*.csv
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# dbt
+dbt_la_luna/target/
+dbt_la_luna/logs/
+dbt_la_luna/dbt_packages/
+dbt_la_luna/.user.yml
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+
+# Entrevistas: consentimientos firmados, audios y transcripciones nunca van a Git
+entrevistas/
+
+# Sistema y editores
+.DS_Store
+~$*
+.~lock.*
