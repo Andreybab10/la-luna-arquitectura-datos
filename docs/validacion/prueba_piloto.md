@@ -56,6 +56,6 @@ Estas cifras muestran el límite de cada técnica: un campo vacío impide la com
 
 ## Qué enseñó la prueba
 
-Un conjunto de 100 personas sirvió para encontrar los errores de lógica del generador. Los casos raros solo aparecieron con 1.200. Por eso las reglas de coherencia corren en cada generación y no solo durante el piloto: si alguien cambia el generador, la terminal avisa qué regla dejó de cumplirse.
+Un conjunto de 100 personas sirvió para encontrar los errores de lógica del generador. Los casos raros solo aparecieron con 1.200. Por eso las reglas de coherencia corren en cada generación, también después del piloto: si alguien cambia el generador, la terminal avisa qué regla dejó de cumplirse.
 
 La prueba valida el esquema técnico. No dice si los errores del catálogo y sus tasas se parecen a los de una fundación real; eso queda para las entrevistas con informantes externos, una vez validado el guion.
