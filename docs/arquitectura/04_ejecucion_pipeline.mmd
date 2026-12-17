@@ -1,0 +1,41 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Arial, Helvetica, sans-serif"
+    actorBkg: "#eff6ff"
+    actorBorder: "#3b82f6"
+    noteBkgColor: "#fff7ed"
+    noteBorderColor: "#f97316"
+    signalColor: "#334155"
+  sequence:
+    mirrorActors: false
+    showSequenceNumbers: true
+---
+%% Qué pasa cuando alguien ejecuta el pipeline completo (el equivalente a un "job").
+sequenceDiagram
+  actor U as Integrante del equipo
+  participant DC as Docker Compose
+  participant SRC as MongoDB + PostgreSQL + CSV
+  participant PY as Ingesta Python
+  participant DB as DuckDB (privado / gold)
+  participant DBT as dbt build
+  participant OUT as Exportes y tablero
+
+  U->>DC: docker compose up -d
+  DC->>SRC: levanta las fuentes y carga los datos ficticios (solo la primera vez)
+  U->>DC: docker compose run --rm pipeline
+  DC->>PY: inicia el contenedor del pipeline
+  PY->>SRC: lee colecciones, archivos y tablas
+  PY->>DB: escribe en bronze.* con fuente, fecha de carga y lote
+  DC->>DBT: dbt build (sigue el orden del linaje)
+  DBT->>DB: pruebas de las fuentes (Bronze)
+  DBT->>DB: staging e intermedios (Silver) y sus pruebas
+  alt una prueba con severidad error falla
+    DBT-->>U: se detiene y muestra qué modelo y qué filas fallaron
+  else todas las pruebas pasan
+    DBT->>DB: dimensiones, hechos e indicadores (Gold) y sus pruebas
+    DBT->>DB: registra la ejecución en la tabla de auditoría
+    DC->>OUT: exporta Gold a CSV y Parquet
+    U->>OUT: abre el tablero (localhost:8501) y dbt docs (localhost:8080)
+  end

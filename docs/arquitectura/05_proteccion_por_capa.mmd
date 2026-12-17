@@ -1,0 +1,48 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Arial, Helvetica, sans-serif"
+    lineColor: "#475569"
+  flowchart:
+    curve: basis
+    nodeSpacing: 22
+    rankSpacing: 40
+    padding: 10
+---
+%% Controles de protección de datos en cada capa (Ley 1581 de 2012)
+flowchart LR
+  subgraph F["Fuentes"]
+    f1["Credenciales en .env (fuera de Git)"]
+    f2["Usuario de solo lectura para la ingesta"]
+    f3["Puertos solo en 127.0.0.1"]
+  end
+  subgraph B["Bronze"]
+    b1["Archivo cifrado AES-256-GCM"]
+    b2["Solo lo lee el pipeline"]
+    b3["Lote y fecha de carga para auditoría"]
+  end
+  subgraph S["Silver"]
+    s1["Documento normalizado y seudonimizado SHA-256 + sal secreta"]
+    s2["Tabla de identidad separada y restringida"]
+    s3["Columnas etiquetadas en dbt: pii, sensible"]
+  end
+  subgraph G["Gold"]
+    g1["Sin nombre, documento, teléfono ni dirección"]
+    g2["Edad en rangos, territorio en barrio"]
+    g3["Indicadores con al menos 5 personas"]
+  end
+  subgraph C["Consumo"]
+    c1["Acceso de solo lectura"]
+    c2["Matriz de accesos revisada por fase"]
+    c3["Registro de cada ejecución de dbt"]
+  end
+  F ==> B ==> S ==> G ==> C
+
+  classDef n fill:#ffffff,stroke:#cbd5e1,color:#1f2933
+  class f1,f2,f3,b1,b2,b3,s1,s2,s3,g1,g2,g3,c1,c2,c3 n
+  style F fill:#f0fdf4,stroke:#16a34a
+  style B fill:#f3e3d3,stroke:#b87333
+  style S fill:#eef1f4,stroke:#8a96a3
+  style G fill:#fff4cc,stroke:#c9a227
+  style C fill:#faf5ff,stroke:#7c3aed

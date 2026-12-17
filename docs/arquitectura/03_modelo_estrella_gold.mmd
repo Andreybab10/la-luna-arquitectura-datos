@@ -1,0 +1,102 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Arial, Helvetica, sans-serif"
+    primaryColor: "#fff4cc"
+    primaryBorderColor: "#a77d00"
+    lineColor: "#64748b"
+    attributeBackgroundColorOdd: "#ffffff"
+    attributeBackgroundColorEven: "#fffbea"
+  er:
+    layoutDirection: TB
+---
+%% Modelo estrella de la capa Gold (diseño inicial, se ajusta en la fase 2).
+%% Ninguna dimensión guarda nombre, documento, teléfono ni dirección exacta.
+erDiagram
+  DIM_BENEFICIARIO ||--o{ FCT_VISITAS_DOMICILIARIAS : "recibe"
+  DIM_BENEFICIARIO ||--o{ FCT_TAMIZAJES_SALUD : "se tamiza"
+  DIM_BENEFICIARIO ||--o{ FCT_ASISTENCIA_TALLERES : "asiste"
+  DIM_BENEFICIARIO ||--o{ FCT_INSCRIPCIONES : "se inscribe"
+  DIM_HOGAR ||--o{ DIM_BENEFICIARIO : "agrupa"
+  DIM_PROGRAMA ||--o{ FCT_INSCRIPCIONES : "recibe"
+  DIM_PROGRAMA ||--o{ FCT_ASISTENCIA_TALLERES : "ofrece"
+  DIM_PROMOTOR ||--o{ FCT_VISITAS_DOMICILIARIAS : "realiza"
+  DIM_TERRITORIO ||--o{ FCT_VISITAS_DOMICILIARIAS : "ubica"
+  DIM_TERRITORIO ||--o{ FCT_INSCRIPCIONES : "ubica"
+  DIM_FECHA ||--o{ FCT_VISITAS_DOMICILIARIAS : "fecha"
+  DIM_FECHA ||--o{ FCT_TAMIZAJES_SALUD : "fecha"
+  DIM_FECHA ||--o{ FCT_ASISTENCIA_TALLERES : "fecha"
+  DIM_FECHA ||--o{ FCT_INSCRIPCIONES : "fecha"
+
+  DIM_BENEFICIARIO {
+    string beneficiario_sk PK "clave sustituta (SCD2)"
+    string beneficiario_hash "seudónimo SHA-256"
+    string hogar_sk FK
+    string rango_edad
+    string sexo
+    boolean es_menor_de_edad
+    date valido_desde
+    date valido_hasta
+    boolean es_actual
+  }
+  DIM_HOGAR {
+    string hogar_sk PK
+    int numero_integrantes
+    string estrato
+    string tipo_vivienda
+  }
+  DIM_PROGRAMA {
+    string programa_sk PK
+    string nombre_programa
+    string linea_accion
+  }
+  DIM_PROMOTOR {
+    string promotor_sk PK
+    string sede
+    string rol
+  }
+  DIM_TERRITORIO {
+    string territorio_sk PK
+    string codigo_divipola
+    string municipio
+    string barrio_vereda
+  }
+  DIM_FECHA {
+    int fecha_sk PK "AAAAMMDD"
+    date fecha
+    int anio
+    int mes
+    boolean es_festivo
+  }
+  FCT_VISITAS_DOMICILIARIAS {
+    string visita_id "dimensión degenerada"
+    string beneficiario_sk FK
+    string promotor_sk FK
+    string territorio_sk FK
+    int fecha_sk FK
+    int duracion_minutos
+    int dias_desde_visita_anterior
+  }
+  FCT_TAMIZAJES_SALUD {
+    string tamizaje_id
+    string beneficiario_sk FK
+    int fecha_sk FK
+    decimal imc
+    int presion_sistolica
+    string nivel_riesgo
+  }
+  FCT_ASISTENCIA_TALLERES {
+    string beneficiario_sk FK
+    string programa_sk FK
+    int fecha_sk FK
+    string sesion_id "hecho sin medidas"
+  }
+  FCT_INSCRIPCIONES {
+    string inscripcion_id
+    string beneficiario_sk FK
+    string programa_sk FK
+    string territorio_sk FK
+    int fecha_sk FK
+    int dias_hasta_primera_atencion
+  }

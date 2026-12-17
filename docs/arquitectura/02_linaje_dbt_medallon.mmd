@@ -1,0 +1,136 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Arial, Helvetica, sans-serif"
+    lineColor: "#94a3b8"
+    clusterBkg: "#ffffff"
+    clusterBorder: "#cbd5e1"
+  flowchart:
+    curve: basis
+    nodeSpacing: 10
+    rankSpacing: 46
+    padding: 8
+---
+%% Linaje PLANEADO del proyecto dbt (todavía no existe el proyecto).
+%% Se construyó a partir del diseño, no desde manifest.json; se regenera con la skill
+%% creating-mermaid-dbt-dag cuando el proyecto exista (fase 3).
+graph LR
+  subgraph B["BRONZE · sources (cargadas por Python)"]
+    s1["mongo_visitas_domiciliarias"]
+    s2["mongo_tamizajes_salud"]
+    s3["csv_asistencia_talleres"]
+    s4["pg_beneficiarios"]
+    s5["pg_hogares"]
+    s6["pg_programas"]
+    s7["pg_inscripciones"]
+    s8["pg_promotores"]
+  end
+
+  subgraph SD["SEEDS · catálogos"]
+    sd1["municipios_divipola"]
+    sd2["homologacion_programas"]
+  end
+
+  subgraph S["SILVER · staging (1 a 1 con la fuente)"]
+    st1["stg_mongo__visitas"]
+    st2["stg_mongo__tamizajes"]
+    st3["stg_csv__asistencia"]
+    st4["stg_pg__beneficiarios"]
+    st5["stg_pg__hogares"]
+    st6["stg_pg__programas"]
+    st7["stg_pg__inscripciones"]
+    st8["stg_pg__promotores"]
+  end
+
+  subgraph INT["SILVER · intermediate"]
+    i1["int_beneficiarios_unificados<br/>(modelo Python)"]
+    i2["int_visitas_deduplicadas"]
+    i3["int_asistencia_normalizada"]
+    sn1["snp_beneficiarios<br/>(snapshot SCD2)"]
+  end
+
+  subgraph G["GOLD · marts (modelo estrella)"]
+    d1["dim_beneficiario"]
+    d2["dim_hogar"]
+    d3["dim_programa"]
+    d4["dim_promotor"]
+    d5["dim_territorio"]
+    d6["dim_fecha"]
+    f1["fct_visitas_domiciliarias"]
+    f2["fct_tamizajes_salud"]
+    f3["fct_asistencia_talleres"]
+    f4["fct_inscripciones"]
+  end
+
+  subgraph M["GOLD · indicadores"]
+    m1["mart_cobertura_programas"]
+    m2["mart_seguimiento_pendiente"]
+    m3["mart_calidad_datos"]
+  end
+
+  subgraph E["EXPOSURES"]
+    e1["tablero_streamlit"]
+    e2["informe_financiadores"]
+  end
+
+  s1 --> st1
+  s2 --> st2
+  s3 --> st3
+  s4 --> st4
+  s5 --> st5
+  s6 --> st6
+  s7 --> st7
+  s8 --> st8
+  sd2 --> st6
+
+  st4 --> i1
+  st1 --> i1
+  st3 --> i1
+  st1 --> i2
+  st3 --> i3
+  i1 --> sn1
+
+  sn1 --> d1
+  st5 --> d2
+  st6 --> d3
+  st8 --> d4
+  sd1 --> d5
+
+  i2 --> f1
+  st2 --> f2
+  i3 --> f3
+  st7 --> f4
+  d1 --> f1
+  d1 --> f2
+  d1 --> f3
+  d1 --> f4
+
+  f1 --> m1
+  f3 --> m1
+  f4 --> m1
+  f1 --> m2
+  f2 --> m2
+  f1 --> m3
+
+  m1 --> e1
+  m2 --> e1
+  m3 --> e1
+  m1 --> e2
+
+  classDef src fill:#c58a52,stroke:#7a4a1e,color:#ffffff
+  classDef seed fill:#3f8f5a,stroke:#1f5e36,color:#ffffff
+  classDef stg fill:#d9dee4,stroke:#7b8794,color:#1f2933
+  classDef int fill:#b8c1cc,stroke:#5f6b7a,color:#1f2933
+  classDef snap fill:#8a96a3,stroke:#4b5563,color:#ffffff
+  classDef mart fill:#f2c94c,stroke:#a77d00,color:#3d3000
+  classDef ind fill:#e0a800,stroke:#8a6500,color:#2b2100
+  classDef expo fill:#f08c3a,stroke:#a3520f,color:#ffffff
+  class s1,s2,s3,s4,s5,s6,s7,s8 src
+  class sd1,sd2 seed
+  class st1,st2,st3,st4,st5,st6,st7,st8 stg
+  class i1,i2,i3 int
+  class sn1 snap
+  class d1,d2,d3,d4,d5,d6,f1,f2,f3,f4 mart
+  class m1,m2,m3 ind
+  class e1,e2 expo

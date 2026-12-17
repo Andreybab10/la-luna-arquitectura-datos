@@ -1,0 +1,75 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Arial, Helvetica, sans-serif"
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#cbd5e1"
+    lineColor: "#475569"
+    clusterBkg: "#f8fafc"
+    clusterBorder: "#cbd5e1"
+  flowchart:
+    curve: basis
+    nodeSpacing: 26
+    rankSpacing: 44
+    padding: 10
+---
+%% Arquitectura general - Fundación La Luna
+%% Render: mmdc --iconPacks @iconify-json/logos @iconify-json/simple-icons @iconify-json/mdi -C estilo.css
+flowchart LR
+  subgraph DK["Docker Compose · todo corre en el equipo local, sin servicios de nube"]
+    direction LR
+    subgraph F["1 · Fuentes simuladas"]
+      MONGO@{ icon: "logos:mongodb-icon", form: "rounded", label: "MongoDB<br/>formularios de campo<br/>(JSON)", pos: "b", h: 50 }
+      CSV@{ icon: "mdi:file-delimited-outline", form: "rounded", label: "CSV<br/>asistencia a talleres", pos: "b", h: 50 }
+      PG@{ icon: "logos:postgresql", form: "rounded", label: "PostgreSQL<br/>sistema de inscripción", pos: "b", h: 50 }
+    end
+
+    subgraph I["2 · Ingesta (EL)"]
+      PY@{ icon: "logos:python", form: "rounded", label: "Scripts Python<br/>copian sin modificar<br/>y marcan el lote", pos: "b", h: 54 }
+      DOCKER@{ icon: "logos:docker-icon", form: "rounded", label: "Contenedores con<br/>versiones fijas", pos: "b", h: 40 }
+    end
+
+    subgraph T["3 · DuckDB + dbt Core (T)"]
+      DUCK@{ icon: "simple-icons:duckdb", form: "rounded", label: "DuckDB: base analítica<br/>en archivos locales", pos: "b", h: 46 }
+      DBT@{ icon: "logos:dbt-icon", form: "rounded", label: "dbt: modelos SQL y Python,<br/>pruebas y documentación", pos: "b", h: 46 }
+      subgraph PRIV["privado.duckdb · cifrado AES-256"]
+        BR[("Bronze<br/>copia cruda<br/>+ lote")]
+        SV[("Silver<br/>limpio, unificado<br/>y seudonimizado")]
+      end
+      subgraph PUB["gold.duckdb · sin identificadores"]
+        GD[("Gold<br/>modelo estrella<br/>e indicadores")]
+      end
+    end
+
+    subgraph C["4 · Consumo"]
+      ST@{ icon: "logos:streamlit", form: "rounded", label: "Tablero Streamlit", pos: "b", h: 44 }
+      EXP@{ icon: "simple-icons:apacheparquet", form: "rounded", label: "Exportes CSV / Parquet<br/>Excel · Power BI", pos: "b", h: 44 }
+      DOCS@{ icon: "mdi:book-open-page-variant-outline", form: "rounded", label: "dbt docs<br/>diccionario y linaje", pos: "b", h: 44 }
+    end
+  end
+
+  MONGO --> PY
+  CSV --> PY
+  PG --> PY
+  PY ==> BR
+  BR == staging ==> SV
+  SV == marts ==> GD
+  DBT -.- SV
+  GD --> ST
+  GD --> EXP
+  DBT -.-> DOCS
+
+  classDef bronze fill:#f3e3d3,stroke:#b87333,stroke-width:2px,color:#3b2412
+  classDef silver fill:#eef1f4,stroke:#8a96a3,stroke-width:2px,color:#1f2933
+  classDef gold fill:#fff4cc,stroke:#c9a227,stroke-width:2px,color:#3d3000
+  class BR bronze
+  class SV silver
+  class GD gold
+  style DK fill:#f4f9ff,stroke:#2496ed,stroke-width:2px
+  style F fill:#f0fdf4,stroke:#16a34a
+  style I fill:#eff6ff,stroke:#3b82f6
+  style T fill:#ffffff,stroke:#64748b
+  style C fill:#faf5ff,stroke:#7c3aed
+  style PRIV fill:#fdf2f2,stroke:#c0392b,stroke-dasharray: 5 4
+  style PUB fill:#fffbea,stroke:#c9a227,stroke-dasharray: 5 4

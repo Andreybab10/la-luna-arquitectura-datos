@@ -1,0 +1,56 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Arial, Helvetica, sans-serif"
+    fontSize: "15px"
+    lineColor: "#475569"
+    clusterBkg: "#ffffff"
+    clusterBorder: "#94a3b8"
+  flowchart:
+    curve: basis
+    nodeSpacing: 16
+    rankSpacing: 34
+    padding: 8
+---
+%% Avance de la Fase 1 sobre la arquitectura del ACA 1 (verde: construido; gris punteado: pendiente)
+%% Render: mmdc -i 06_avance_fase1.mmd -o 06_avance_fase1.png -s 3 -b white -C estilo.css
+flowchart LR
+  GEN["Generador<br/>Python + Faker<br/>errores E1 a E10<br/>y copia de referencia"]
+
+  subgraph F["Fuentes simuladas"]
+    PG["PostgreSQL 17.7<br/>inscripción"]
+    MONGO["MongoDB 8.0.16<br/>formularios v1 y v2"]
+    CSV["CSV<br/>sedes Norte y Sur"]
+  end
+
+  DIAG["Diagnóstico<br/>DuckDB · usuario lector<br/>línea base y fichas"]
+  ING["Ingesta a Bronze<br/>lote y fecha · H3"]
+
+  subgraph T["DuckDB + dbt Core"]
+    DBT["Proyecto dbt inicial<br/>perfil, capas y macros"]
+    subgraph PRIV["privado.duckdb · cifrado"]
+      BR[("Bronze<br/>H3")]
+      SV[("Silver<br/>H4")]
+    end
+    subgraph PUB["gold.duckdb"]
+      GD[("Gold<br/>H5")]
+    end
+  end
+
+  CON["Tablero, exportes<br/>y dbt docs<br/>H5 y H6"]
+
+  GEN ==> PG & MONGO & CSV
+  PG & MONGO & CSV -.-> DIAG
+  PG & MONGO & CSV --> ING
+  ING --> BR --> SV --> GD --> CON
+  DBT -.- SV
+
+  classDef hecho fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
+  classDef pendiente fill:#f8fafc,stroke:#94a3b8,stroke-width:1.5px,stroke-dasharray: 5 4,color:#475569
+  class GEN,PG,MONGO,CSV,DIAG,DBT hecho
+  class ING,BR,SV,GD,CON pendiente
+  style F fill:#ffffff,stroke:#15803d,stroke-width:1.5px
+  style T fill:#ffffff,stroke:#64748b
+  style PRIV fill:#fef2f2,stroke:#b91c1c,stroke-dasharray: 5 4
+  style PUB fill:#fffbeb,stroke:#b45309,stroke-dasharray: 5 4
