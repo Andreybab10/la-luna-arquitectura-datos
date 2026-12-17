@@ -1,0 +1,28 @@
+error,regla,conjunto,sembrados,detectados,sensibilidad,marcados_sin_siembra
+E1,El documento tiene caracteres distintos de dígitos,Asistencia,60,60,100.0,0
+E1,El documento tiene caracteres distintos de dígitos,Beneficiarios,7,7,100.0,0
+E1,El documento tiene caracteres distintos de dígitos,Tamizajes,12,12,100.0,0
+E1,El documento tiene caracteres distintos de dígitos,Visitas,47,47,100.0,0
+E2,El nombre no coincide con el del sistema de inscripción para el mismo documento,Asistencia,48,47,97.9,1
+E2,El nombre no coincide con el del sistema de inscripción para el mismo documento,Beneficiarios,4,0,0.0,0
+E2,El nombre no coincide con el del sistema de inscripción para el mismo documento,Tamizajes,11,11,100.0,2
+E2,El nombre no coincide con el del sistema de inscripción para el mismo documento,Visitas,39,37,94.9,11
+E3,"Otro registro tiene el mismo documento, fecha y promotor o taller",Asistencia,11,11,100.0,0
+E3,"Otro registro tiene el mismo documento, fecha y promotor o taller",Beneficiarios,2,2,100.0,0
+E3,"Otro registro tiene el mismo documento, fecha y promotor o taller",Tamizajes,2,2,100.0,0
+E3,"Otro registro tiene el mismo documento, fecha y promotor o taller",Visitas,8,8,100.0,0
+E4,Algún campo obligatorio (distinto de la autorización) está vacío,Asistencia,19,19,100.0,0
+E4,Algún campo obligatorio (distinto de la autorización) está vacío,Beneficiarios,4,4,100.0,0
+E4,Algún campo obligatorio (distinto de la autorización) está vacío,Hogares,1,1,100.0,0
+E4,Algún campo obligatorio (distinto de la autorización) está vacío,Tamizajes,4,4,100.0,0
+E4,Algún campo obligatorio (distinto de la autorización) está vacío,Visitas,15,15,100.0,0
+E5,El formato de la fecha no es el más usado en su fuente y versión,Asistencia,47,47,100.0,0
+E5,El formato de la fecha no es el más usado en su fuente y versión,Tamizajes,10,10,100.0,0
+E5,El formato de la fecha no es el más usado en su fuente y versión,Visitas,39,39,100.0,0
+E8,El barrio o el teléfono no coincide con el sistema de inscripción,Visitas,23,23,100.0,0
+E9,"La autorización es negativa, está vacía o falta",Asistencia,16,16,100.0,0
+E9,"La autorización es negativa, está vacía o falta",Beneficiarios,3,3,100.0,0
+E9,"La autorización es negativa, está vacía o falta",Tamizajes,3,3,100.0,0
+E9,"La autorización es negativa, está vacía o falta",Visitas,11,11,100.0,0
+E10,El valor está fuera del rango o del dominio esperado,Tamizajes,2,2,100.0,0
+E10,El valor está fuera del rango o del dominio esperado,Visitas,8,8,100.0,0

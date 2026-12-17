@@ -1,0 +1,22 @@
+{
+  "cobertura": {
+    "personas_atendidas_referencia": 158,
+    "documentos_distintos_tal_cual": 241,
+    "documentos_distintos_normalizados": 158
+  },
+  "registro_de_beneficiarios": {
+    "personas_referencia": 100,
+    "filas_en_el_sistema": 102,
+    "documentos_distintos_normalizados": 99
+  },
+  "seguimiento_90_dias": {
+    "poblacion_con_inscripcion_activa": 79,
+    "pendientes_referencia": 8,
+    "pendientes_con_datos_tal_cual": 22,
+    "falsas_alarmas_tal_cual": 14,
+    "omitidos_tal_cual": 0,
+    "pendientes_normalizando_documento_y_fecha": 10,
+    "falsas_alarmas_normalizando": 2,
+    "omitidos_normalizando": 0
+  }
+}

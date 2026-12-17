@@ -1,0 +1,15 @@
+{
+  "observaciones_con_texto": 345,
+  "observaciones_con_numero_de_telefono_o_documento": 5,
+  "registros_de_eventos_de_menores": {
+    "Asistencia": 53,
+    "Tamizajes": 0,
+    "Visitas": 150
+  },
+  "beneficiarios_menores_de_edad": 34,
+  "beneficiarios_registrados": 102,
+  "falsas_marcas_de_nombre": {
+    "marcados_sin_siembra": 25,
+    "por_nombre_alterado_en_inscripcion": 23
+  }
+}

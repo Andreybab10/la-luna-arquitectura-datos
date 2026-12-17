@@ -1,0 +1,411 @@
+{
+  "conjunto": "s1-n100-c20261130",
+  "parametros": {
+    "semilla": 1,
+    "beneficiarios": 100,
+    "fecha_corte": "2026-11-30"
+  },
+  "huella_sha256_fuentes": "5603cb8f12d97a27d44d96127acf83d4c622e57d634d3a06f33cebe4b2e81ff8",
+  "registros_cargados": {
+    "postgres.programas": 5,
+    "postgres.promotores": 12,
+    "postgres.hogares": 31,
+    "postgres.beneficiarios": 102,
+    "postgres.inscripciones": 129,
+    "mongo.visitas_domiciliarias": 393,
+    "mongo.tamizajes_salud": 83,
+    "csv.asistencia_norte.csv": 261,
+    "csv.asistencia_sur.csv": 268
+  },
+  "registros_referencia": {
+    "postgres.programas": 5,
+    "postgres.promotores": 12,
+    "postgres.hogares": 31,
+    "postgres.beneficiarios": 100,
+    "postgres.inscripciones": 129,
+    "mongo.visitas_domiciliarias": 385,
+    "mongo.tamizajes_salud": 81,
+    "csv.asistencia_norte.csv": 253,
+    "csv.asistencia_sur.csv": 260
+  },
+  "catalogo": {
+    "E1": {
+      "descripcion": "Documento escrito con puntos o espacios",
+      "dimension": "Validez y unicidad",
+      "tasas": {
+        "postgres": 0.06,
+        "mongo": 0.12,
+        "csv": 0.15
+      }
+    },
+    "E2": {
+      "descripcion": "Nombre sin tildes, abreviado o con error de digitación",
+      "dimension": "Consistencia y unicidad",
+      "tasas": {
+        "postgres": 0.04,
+        "mongo": 0.1,
+        "csv": 0.12
+      }
+    },
+    "E3": {
+      "descripcion": "Misma persona o mismo evento registrado más de una vez",
+      "dimension": "Unicidad",
+      "tasas": {
+        "postgres": 0.025,
+        "mongo": 0.02,
+        "csv": 0.03
+      }
+    },
+    "E4": {
+      "descripcion": "Campo obligatorio vacío",
+      "dimension": "Completitud",
+      "tasas": {
+        "postgres": 0.04,
+        "mongo": 0.04,
+        "csv": 0.05
+      }
+    },
+    "E5": {
+      "descripcion": "Fecha en un formato distinto al de la fuente",
+      "dimension": "Validez",
+      "tasas": {
+        "mongo": 0.1,
+        "csv": 0.12
+      }
+    },
+    "E6": {
+      "descripcion": "Encabezados y separadores distintos entre sedes",
+      "dimension": "Consistencia",
+      "tasas": "estructural"
+    },
+    "E7": {
+      "descripcion": "Dos versiones del formulario con campos renombrados",
+      "dimension": "Consistencia",
+      "tasas": "estructural"
+    },
+    "E8": {
+      "descripcion": "Barrio o teléfono distinto al del sistema de inscripción",
+      "dimension": "Consistencia y exactitud",
+      "tasas": {
+        "mongo": 0.06
+      }
+    },
+    "E9": {
+      "descripcion": "Registro sin autorización de tratamiento de datos",
+      "dimension": "Cumplimiento",
+      "tasas": {
+        "postgres": 0.03,
+        "mongo": 0.03,
+        "csv": 0.04
+      }
+    }
+  },
+  "errores_sembrados": [
+    {
+      "error": "E1",
+      "fuente": "csv",
+      "objeto": "asistencia_norte.csv",
+      "registros": 38
+    },
+    {
+      "error": "E1",
+      "fuente": "csv",
+      "objeto": "asistencia_sur.csv",
+      "registros": 39
+    },
+    {
+      "error": "E1",
+      "fuente": "mongo",
+      "objeto": "tamizajes_salud",
+      "registros": 10
+    },
+    {
+      "error": "E1",
+      "fuente": "mongo",
+      "objeto": "visitas_domiciliarias",
+      "registros": 45
+    },
+    {
+      "error": "E1",
+      "fuente": "postgres",
+      "objeto": "beneficiarios",
+      "registros": 6
+    },
+    {
+      "error": "E2",
+      "fuente": "csv",
+      "objeto": "asistencia_norte.csv",
+      "registros": 30
+    },
+    {
+      "error": "E2",
+      "fuente": "csv",
+      "objeto": "asistencia_sur.csv",
+      "registros": 31
+    },
+    {
+      "error": "E2",
+      "fuente": "mongo",
+      "objeto": "tamizajes_salud",
+      "registros": 8
+    },
+    {
+      "error": "E2",
+      "fuente": "mongo",
+      "objeto": "visitas_domiciliarias",
+      "registros": 38
+    },
+    {
+      "error": "E2",
+      "fuente": "postgres",
+      "objeto": "beneficiarios",
+      "registros": 4
+    },
+    {
+      "error": "E3",
+      "fuente": "csv",
+      "objeto": "asistencia_norte.csv",
+      "registros": 8
+    },
+    {
+      "error": "E3",
+      "fuente": "csv",
+      "objeto": "asistencia_sur.csv",
+      "registros": 8
+    },
+    {
+      "error": "E3",
+      "fuente": "mongo",
+      "objeto": "tamizajes_salud",
+      "registros": 2
+    },
+    {
+      "error": "E3",
+      "fuente": "mongo",
+      "objeto": "visitas_domiciliarias",
+      "registros": 8
+    },
+    {
+      "error": "E3",
+      "fuente": "postgres",
+      "objeto": "beneficiarios",
+      "registros": 2
+    },
+    {
+      "error": "E3",
+      "fuente": "postgres",
+      "objeto": "inscripciones",
+      "registros": 1
+    },
+    {
+      "error": "E4",
+      "fuente": "csv",
+      "objeto": "asistencia_norte.csv",
+      "registros": 13
+    },
+    {
+      "error": "E4",
+      "fuente": "csv",
+      "objeto": "asistencia_sur.csv",
+      "registros": 13
+    },
+    {
+      "error": "E4",
+      "fuente": "mongo",
+      "objeto": "tamizajes_salud",
+      "registros": 3
+    },
+    {
+      "error": "E4",
+      "fuente": "mongo",
+      "objeto": "visitas_domiciliarias",
+      "registros": 15
+    },
+    {
+      "error": "E4",
+      "fuente": "postgres",
+      "objeto": "beneficiarios",
+      "registros": 4
+    },
+    {
+      "error": "E4",
+      "fuente": "postgres",
+      "objeto": "hogares",
+      "registros": 1
+    },
+    {
+      "error": "E5",
+      "fuente": "csv",
+      "objeto": "asistencia_norte.csv",
+      "registros": 30
+    },
+    {
+      "error": "E5",
+      "fuente": "csv",
+      "objeto": "asistencia_sur.csv",
+      "registros": 30
+    },
+    {
+      "error": "E5",
+      "fuente": "mongo",
+      "objeto": "tamizajes_salud",
+      "registros": 8
+    },
+    {
+      "error": "E5",
+      "fuente": "mongo",
+      "objeto": "visitas_domiciliarias",
+      "registros": 38
+    },
+    {
+      "error": "E8",
+      "fuente": "mongo",
+      "objeto": "visitas_domiciliarias",
+      "registros": 23
+    },
+    {
+      "error": "E9",
+      "fuente": "csv",
+      "objeto": "asistencia_norte.csv",
+      "registros": 10
+    },
+    {
+      "error": "E9",
+      "fuente": "csv",
+      "objeto": "asistencia_sur.csv",
+      "registros": 10
+    },
+    {
+      "error": "E9",
+      "fuente": "mongo",
+      "objeto": "tamizajes_salud",
+      "registros": 2
+    },
+    {
+      "error": "E9",
+      "fuente": "mongo",
+      "objeto": "visitas_domiciliarias",
+      "registros": 12
+    },
+    {
+      "error": "E9",
+      "fuente": "postgres",
+      "objeto": "beneficiarios",
+      "registros": 3
+    }
+  ],
+  "reglas_de_coherencia": [
+    {
+      "regla": "Todo hogar tiene al menos un adulto",
+      "revisados": 31,
+      "fallas": 0,
+      "cumple": true,
+      "detalle": ""
+    },
+    {
+      "regla": "Todo menor tiene un representante adulto de su hogar y comparte su teléfono",
+      "revisados": 34,
+      "fallas": 0,
+      "cumple": true,
+      "detalle": ""
+    },
+    {
+      "regla": "La edad al inscribirse está dentro del rango del programa",
+      "revisados": 129,
+      "fallas": 0,
+      "cumple": true,
+      "detalle": ""
+    },
+    {
+      "regla": "La inscripción es igual o posterior al registro de la persona",
+      "revisados": 129,
+      "fallas": 0,
+      "cumple": true,
+      "detalle": ""
+    },
+    {
+      "regla": "Cada visita ocurre durante la vigencia de su inscripción",
+      "revisados": 385,
+      "fallas": 4,
+      "cumple": false,
+      "detalle": ""
+    },
+    {
+      "regla": "Las visitas caen en días hábiles",
+      "revisados": 385,
+      "fallas": 0,
+      "cumple": true,
+      "detalle": ""
+    },
+    {
+      "regla": "Una persona recibe como máximo una visita por día",
+      "revisados": 385,
+      "fallas": 0,
+      "cumple": true,
+      "detalle": ""
+    },
+    {
+      "regla": "Los tamizajes son de mayores de edad con autorización de datos sensibles",
+      "revisados": 81,
+      "fallas": 1,
+      "cumple": false,
+      "detalle": ""
+    },
+    {
+      "regla": "Las mediciones están en rangos fisiológicos plausibles",
+      "revisados": 81,
+      "fallas": 0,
+      "cumple": true,
+      "detalle": ""
+    },
+    {
+      "regla": "El IMC corresponde al peso y la talla",
+      "revisados": 81,
+      "fallas": 0,
+      "cumple": true,
+      "detalle": ""
+    },
+    {
+      "regla": "Cada asistente inscrito pertenece al programa y a la sede del taller",
+      "revisados": 513,
+      "fallas": 0,
+      "cumple": true,
+      "detalle": ""
+    },
+    {
+      "regla": "Los asistentes no inscritos son entre el 1 % y el 10 % de la asistencia",
+      "revisados": 513,
+      "fallas": 1,
+      "cumple": false,
+      "detalle": "11.7%"
+    },
+    {
+      "regla": "Cada documento pertenece a una sola persona",
+      "revisados": 100,
+      "fallas": 0,
+      "cumple": true,
+      "detalle": ""
+    },
+    {
+      "regla": "El tipo de documento corresponde a la edad",
+      "revisados": 100,
+      "fallas": 0,
+      "cumple": true,
+      "detalle": ""
+    },
+    {
+      "regla": "Entre el 5 % y el 50 % de los beneficiarios lleva más de 90 días sin visita",
+      "revisados": 79,
+      "fallas": 0,
+      "cumple": true,
+      "detalle": "10.1%"
+    },
+    {
+      "regla": "Cada error se sembró en la proporción configurada (±1 punto)",
+      "revisados": 493,
+      "fallas": 0,
+      "cumple": true,
+      "detalle": ""
+    }
+  ]
+}

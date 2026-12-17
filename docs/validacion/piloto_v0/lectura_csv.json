@@ -1,0 +1,63 @@
+{
+  "asistencia_norte.csv": {
+    "separador_detectado": ",",
+    "encabezado_detectado": true,
+    "columnas_detectadas_por_duckdb": [
+      "fecha",
+      "sede",
+      "codigo_taller",
+      "documento",
+      "nombre_asistente",
+      "autoriza_datos"
+    ],
+    "columnas": [
+      "fecha",
+      "sede",
+      "codigo_taller",
+      "documento",
+      "nombre_asistente",
+      "autoriza_datos"
+    ],
+    "filas": 261,
+    "marca_bom_utf8": false,
+    "fin_de_linea": "LF"
+  },
+  "asistencia_sur.csv": {
+    "separador_detectado": ";",
+    "encabezado_detectado": true,
+    "columnas_detectadas_por_duckdb": [
+      "Fecha",
+      "Taller",
+      "Cedula",
+      "Nombre y apellidos",
+      "Autoriza tratamiento"
+    ],
+    "columnas": [
+      "Fecha",
+      "Taller",
+      "Cedula",
+      "Nombre y apellidos",
+      "Autoriza tratamiento"
+    ],
+    "filas": 268,
+    "marca_bom_utf8": true,
+    "fin_de_linea": "CRLF (Windows)"
+  },
+  "lectura_conjunta_guia_dbt": {
+    "resultado": "se pudo leer",
+    "filas": 529,
+    "columnas": [
+      "fecha",
+      "sede",
+      "codigo_taller",
+      "documento",
+      "nombre_asistente",
+      "autoriza_datos",
+      "Taller",
+      "Cedula",
+      "Nombre y apellidos",
+      "Autoriza tratamiento",
+      "filename"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "conjunto": "s1-n100-c20261130",
+  "fecha_corte": "2026-11-30",
+  "versiones": {
+    "python": "3.12.16",
+    "duckdb": "2.0.0"
+  },
+  "criterios_h2": {
+    "fichas_tecnicas": true,
+    "informe_de_perfilado": true,
+    "campos_observados_sin_clasificar": [
+      "csv.lectura_conjunta_guia_dbt.Autoriza tratamiento",
+      "csv.lectura_conjunta_guia_dbt.Cedula",
+      "csv.lectura_conjunta_guia_dbt.Nombre y apellidos",
+      "csv.lectura_conjunta_guia_dbt.Taller",
+      "csv.lectura_conjunta_guia_dbt.autoriza_datos",
+      "csv.lectura_conjunta_guia_dbt.codigo_taller",
+      "csv.lectura_conjunta_guia_dbt.documento",
+      "csv.lectura_conjunta_guia_dbt.fecha",
+      "csv.lectura_conjunta_guia_dbt.filename",
+      "csv.lectura_conjunta_guia_dbt.nombre_asistente",
+      "csv.lectura_conjunta_guia_dbt.sede"
+    ],
+    "campos_clasificados_por_nivel": {
+      "interno": 77,
+      "pii": 22,
+      "sensible": 14
+    }
+  },
+  "huellas_sha256": {
+    "correspondencia.csv": "a723efeff9b14f6dfb86d8a29042b872034870af14c2b199c97c5dd300f3cad4",
+    "deteccion_errores.csv": "d5cc21c53a71df3f1bf5b3449bf0b2fe9c841094b34926a278355ca4a2cc029b",
+    "fichas_tecnicas.md": "6cf6dc78b84827dcddfe69d17b22a1ce4f4c828302a761d450699b46574aa2b7",
+    "formatos_fecha.csv": "08c2cfde535adfa505a82f2e971699e649735f69900ac8e43d1dce27d25e4ffe",
+    "generacion.json": "990714bc4c8ff2c9aa30e1babffe9b484e24872c8815674c611a1f6c0315304e",
+    "graficos/deteccion_errores.png": "2b58725edfec55c33d94a678a79b6224d9b0f1cb9e1c68f14cd071a445c9452d",
+    "graficos/formatos_fecha.png": "5f1de6aaebe2c8a8877dd5984290ae6e338c2abd11b0bb133e02c58953b83e27",
+    "graficos/linea_base.png": "c0c4fab9b34bf258d1c560decce20509bd1b579913ca9f6c900b7f6a643da564",
+    "indicadores_negocio.json": "3a35b8f4f2101911e4db1da78b17caeaa981af3dee52327156cb884ecb7c377a",
+    "inventario_campos.csv": "245e7d2d6c51b1a8af4145c31d40e7902e7f18b5fdbf6992b30d3f3dd666385f",
+    "lectura_csv.json": "f6425144232bd13e6660ff224f3331e6ccafd5c3b0fc47a59ee52cc729cf1f9d",
+    "linea_base.csv": "c5779cd70faeca9004238506740ee30c39ee1e69e4837f48849119a9a96e5ea0",
+    "privacidad.json": "ebb48ee093263490f52c11a56debb5a8b5d74fdcb9f10a0abee7acac2bc2c35a",
+    "validez_por_campo.csv": "9630e65ea6067df015619a17e10e58dab3b964c9da765ea303b288fcc6a76b7e"
+  }
+}
