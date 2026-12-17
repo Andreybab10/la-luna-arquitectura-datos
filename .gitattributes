@@ -1,0 +1,12 @@
+# Los scripts se ejecutan dentro de Linux: deben conservar saltos de línea LF aunque se clonen en Windows.
+* text=auto
+*.sh text eol=lf
+*.sql text eol=lf
+*.js text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.csv text eol=lf
+*.docx binary
+*.pdf binary
+*.png binary

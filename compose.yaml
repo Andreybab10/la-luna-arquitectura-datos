@@ -1,0 +1,66 @@
+name: la-luna
+
+services:
+  # Fuente 1: sistema de inscripción (base relacional heredada)
+  postgres:
+    image: postgres:17.7-bookworm
+    environment:
+      POSTGRES_DB: inscripcion
+      POSTGRES_USER: fundacion
+      POSTGRES_PASSWORD: ${PG_CLAVE:?Falta PG_CLAVE en el archivo .env}
+      PG_CLAVE_LECTOR: ${PG_CLAVE_LECTOR:?Falta PG_CLAVE_LECTOR en el archivo .env}
+    volumes:
+      - pg_datos:/var/lib/postgresql/data
+      - ./fuentes/postgres/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:${PG_PUERTO:-5432}:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "fundacion", "-d", "inscripcion"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+      start_period: 10s
+
+  # Fuente 2: formularios de campo (documentos JSON con esquema cambiante)
+  mongo:
+    image: mongo:8.0.16
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: fundacion
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_CLAVE:?Falta MONGO_CLAVE en el archivo .env}
+      MONGO_INITDB_DATABASE: la_luna_campo
+      MONGO_CLAVE_LECTOR: ${MONGO_CLAVE_LECTOR:?Falta MONGO_CLAVE_LECTOR en el archivo .env}
+    volumes:
+      - mongo_datos:/data/db
+      - ./fuentes/mongo/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:${MONGO_PUERTO:-27017}:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ ping: 1 }).ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+
+  # Imagen de trabajo: Python, Faker, DuckDB y dbt. No queda encendida;
+  # se ejecuta con "docker compose run --rm pipeline" y termina.
+  pipeline:
+    build: .
+    image: la-luna-pipeline:fase1
+    profiles: [manual]
+    env_file: .env
+    environment:
+      DBT_PROJECT_DIR: /app/dbt_la_luna
+      DBT_PROFILES_DIR: /app/dbt_la_luna
+    depends_on:
+      postgres: {condition: service_healthy}
+      mongo: {condition: service_healthy}
+    volumes:
+      - almacen:/almacen
+      - ./fuentes/csv:/datos/csv
+      - ./salidas:/app/salidas
+      - ./docs:/app/docs
+
+volumes:
+  pg_datos:
+  mongo_datos:
+  almacen:

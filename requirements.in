@@ -1,0 +1,10 @@
+# Dependencias directas. requirements.txt fija estas y todas sus dependencias.
+# dbt-core, dbt-duckdb y duckdb son las versiones de la prueba técnica del 12 de noviembre de 2026.
+dbt-core==1.12.7
+dbt-duckdb==1.11.1
+duckdb==2.0.0
+Faker==40.83.0
+pymongo==4.20.3
+psycopg[binary]==3.3.10
+pandas==3.1.2
+matplotlib==3.11.2
