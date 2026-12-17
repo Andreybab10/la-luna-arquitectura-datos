@@ -6,7 +6,8 @@
 # Datos generados: se reconstruyen con la semilla, no se versionan
 almacen/
 exportes/
-salidas/
+salidas/*
+!salidas/.gitkeep
 fuentes/csv/*.csv
 *.duckdb
 *.duckdb.wal
